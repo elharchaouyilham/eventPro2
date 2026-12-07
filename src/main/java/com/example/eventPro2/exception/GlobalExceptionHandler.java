@@ -1,4 +1,4 @@
-package com.example.eventpro.exception;
+package com.example.eventPro2.exception;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;

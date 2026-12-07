@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "EventPro-BasicAuth",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection de tests Basic Auth pour EventPro2. Les endpoints réels utilisent /api/... et le context-path /eventPro2."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:9090/eventPro2" },
+    { "key": "username", "value": "client" },
+    { "key": "password", "value": "Client@123" }
+  ],
+  "item": [
+    {
+      "name": "ANONYME",
+      "item": [
+        {
+          "name": "T01 - Consulter les evenements (public)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/events"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "T02 - Auth me sans identifiants",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('WWW-Authenticate present', function () { pm.response.to.have.header('WWW-Authenticate'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLIENT",
+      "item": [
+        {
+          "name": "T05 - Consulter son identite",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "client", "type": "string" }, { "key": "password", "value": "Client@123", "type": "string" } ] },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 200', function () { pm.response.to.have.status(200); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T03 - Mauvais mot de passe",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "client", "type": "string" }, { "key": "password", "value": "badpass", "type": "string" } ] },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 401', function () { pm.response.to.have.status(401); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T04 - Utilisateur inconnu",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "intrus", "type": "string" }, { "key": "password", "value": "password", "type": "string" } ] },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 401', function () { pm.response.to.have.status(401); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T08 - Creer une reservation",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "client", "type": "string" }, { "key": "password", "value": "Client@123", "type": "string" } ] },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"eventId\": 1,\n  \"clientId\": 1,\n  \"lines\": [\n    { \"categoryId\": 1, \"quantity\": 2 }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/reservations"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 201', function () { pm.response.to.have.status(201); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T07 - Creer un evenement (interdit)",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "client", "type": "string" }, { "key": "password", "value": "Client@123", "type": "string" } ] },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Concert\",\n  \"description\": \"Live\",\n  \"location\": \"Rabat\",\n  \"startDate\": \"2026-12-10T18:00:00Z\",\n  \"endDate\": \"2026-12-10T20:00:00Z\",\n  \"salesOpeningDate\": \"2026-11-01T08:00:00Z\",\n  \"salesClosingDate\": \"2026-12-09T23:59:00Z\",\n  \"capacity\": 100,\n  \"organizerId\": 1,\n  \"categories\": [\n    { \"categoryId\": 1, \"unitPrice\": 150.00, \"totalQuantity\": 50, \"maxQuotaPerClient\": 4 }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/events"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 403', function () { pm.response.to.have.status(403); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T11 - Check-in (interdit)",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "client", "type": "string" }, { "key": "password", "value": "Client@123", "type": "string" } ] },
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/tickets/code/ABC/scan"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 403', function () { pm.response.to.have.status(403); });" ], "type": "text/javascript" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ORGANISATEUR",
+      "item": [
+        {
+          "name": "T06 - Creer un evenement",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "organisateur", "type": "string" }, { "key": "password", "value": "Orga@123", "type": "string" } ] },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Concert\",\n  \"description\": \"Live\",\n  \"location\": \"Rabat\",\n  \"startDate\": \"2026-12-10T18:00:00Z\",\n  \"endDate\": \"2026-12-10T20:00:00Z\",\n  \"salesOpeningDate\": \"2026-11-01T08:00:00Z\",\n  \"salesClosingDate\": \"2026-12-09T23:59:00Z\",\n  \"capacity\": 100,\n  \"organizerId\": 1,\n  \"categories\": [\n    { \"categoryId\": 1, \"unitPrice\": 150.00, \"totalQuantity\": 50, \"maxQuotaPerClient\": 4 }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/events"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 201', function () { pm.response.to.have.status(201); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T09 - Creer une reservation (interdit)",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "organisateur", "type": "string" }, { "key": "password", "value": "Orga@123", "type": "string" } ] },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"eventId\": 1,\n  \"clientId\": 1,\n  \"lines\": [\n    { \"categoryId\": 1, \"quantity\": 2 }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/reservations"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 403', function () { pm.response.to.have.status(403); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "T13 - Dashboard admin (interdit)",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "organisateur", "type": "string" }, { "key": "password", "value": "Orga@123", "type": "string" } ] },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/dashboard"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 403', function () { pm.response.to.have.status(403); });" ], "type": "text/javascript" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AGENT_CONTROLE",
+      "item": [
+        {
+          "name": "T10 - Check-in / scan ticket",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "agent", "type": "string" }, { "key": "password", "value": "Agent@123", "type": "string" } ] },
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/tickets/code/ABC/scan"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 200', function () { pm.response.to.have.status(200); });" ], "type": "text/javascript" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ADMIN",
+      "item": [
+        {
+          "name": "T12 - Dashboard admin",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "admin", "type": "string" }, { "key": "password", "value": "Admin@123", "type": "string" } ] },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/dashboard"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 200', function () { pm.response.to.have.status(200); });" ], "type": "text/javascript" } }
+          ]
+        },
+        {
+          "name": "Auth me (admin)",
+          "request": {
+            "auth": { "type": "basic", "basic": [ { "key": "username", "value": "admin", "type": "string" }, { "key": "password", "value": "Admin@123", "type": "string" } ] },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [ "pm.test('Status 200', function () { pm.response.to.have.status(200); });" ], "type": "text/javascript" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

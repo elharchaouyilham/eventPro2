@@ -1,6 +1,6 @@
-package com.example.eventpro.repository;
+package com.example.eventPro2.repository;
 
-import com.example.eventpro.entity.TicketCategoriesPerEvent;
+import com.example.eventPro2.entity.TicketCategoriesPerEvent;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;

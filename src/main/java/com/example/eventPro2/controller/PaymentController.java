@@ -1,8 +1,8 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.PaymentRequestDto;
-import com.example.eventpro.dto.PaymentResponseDto;
-import com.example.eventpro.service.PaymentService;
+import com.example.eventPro2.dto.PaymentRequestDto;
+import com.example.eventPro2.dto.PaymentResponseDto;
+import com.example.eventPro2.service.PaymentService;
 
 import jakarta.validation.Valid;
 

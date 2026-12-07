@@ -1,31 +1,31 @@
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.dto.ReservationLineRequestDto;
-import com.example.eventpro.dto.ReservationRequestDto;
-import com.example.eventpro.dto.ReservationResponseDto;
+import com.example.eventPro2.dto.ReservationLineRequestDto;
+import com.example.eventPro2.dto.ReservationRequestDto;
+import com.example.eventPro2.dto.ReservationResponseDto;
 
-import com.example.eventpro.entity.Client;
-import com.example.eventpro.entity.Event;
-import com.example.eventpro.entity.Promotion;
-import com.example.eventpro.entity.Reservation;
-import com.example.eventpro.entity.ReservationLine;
-import com.example.eventpro.entity.TicketCategoriesPerEvent;
+import com.example.eventPro2.entity.Client;
+import com.example.eventPro2.entity.Event;
+import com.example.eventPro2.entity.Promotion;
+import com.example.eventPro2.entity.Reservation;
+import com.example.eventPro2.entity.ReservationLine;
+import com.example.eventPro2.entity.TicketCategoriesPerEvent;
 
-import com.example.eventpro.enums.EventStatus;
-import com.example.eventpro.enums.ReservationStatus;
+import com.example.eventPro2.enums.EventStatus;
+import com.example.eventPro2.enums.ReservationStatus;
 
-import com.example.eventpro.exception.InsufficientStockException;
-import com.example.eventpro.exception.ReservationExpiredException;
-import com.example.eventpro.exception.ResourceNotFoundException;
+import com.example.eventPro2.exception.InsufficientStockException;
+import com.example.eventPro2.exception.ReservationExpiredException;
+import com.example.eventPro2.exception.ResourceNotFoundException;
 
-import com.example.eventpro.mapper.ReservationMapper;
+import com.example.eventPro2.mapper.ReservationMapper;
 
-import com.example.eventpro.repository.ClientRepository;
-import com.example.eventpro.repository.EventRepository;
-import com.example.eventpro.repository.PromotionRepository;
-import com.example.eventpro.repository.ReservationLineRepository;
-import com.example.eventpro.repository.ReservationRepository;
-import com.example.eventpro.repository.TicketCategoriesPerEventRepository;
+import com.example.eventPro2.repository.ClientRepository;
+import com.example.eventPro2.repository.EventRepository;
+import com.example.eventPro2.repository.PromotionRepository;
+import com.example.eventPro2.repository.ReservationLineRepository;
+import com.example.eventPro2.repository.ReservationRepository;
+import com.example.eventPro2.repository.TicketCategoriesPerEventRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -1,10 +1,10 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.PromotionRequestDto;
-import com.example.eventpro.dto.PromotionResponseDto;
-import com.example.eventpro.entity.Promotion;
-import com.example.eventpro.mapper.PromotionMapper;
-import com.example.eventpro.service.PromotionService;
+import com.example.eventPro2.dto.PromotionRequestDto;
+import com.example.eventPro2.dto.PromotionResponseDto;
+import com.example.eventPro2.entity.Promotion;
+import com.example.eventPro2.mapper.PromotionMapper;
+import com.example.eventPro2.service.PromotionService;
 
 import jakarta.validation.Valid;
 

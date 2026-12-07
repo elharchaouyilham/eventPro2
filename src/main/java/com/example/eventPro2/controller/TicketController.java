@@ -1,7 +1,7 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.TicketResponseDto;
-import com.example.eventpro.service.TicketService;
+import com.example.eventPro2.dto.TicketResponseDto;
+import com.example.eventPro2.service.TicketService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

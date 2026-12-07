@@ -1,22 +1,22 @@
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.dto.PaymentRequestDto;
-import com.example.eventpro.dto.PaymentResponseDto;
+import com.example.eventPro2.dto.PaymentRequestDto;
+import com.example.eventPro2.dto.PaymentResponseDto;
 
-import com.example.eventpro.entity.Payment;
-import com.example.eventpro.entity.Promotion;
-import com.example.eventpro.entity.Reservation;
+import com.example.eventPro2.entity.Payment;
+import com.example.eventPro2.entity.Promotion;
+import com.example.eventPro2.entity.Reservation;
 
-import com.example.eventpro.enums.ReservationStatus;
+import com.example.eventPro2.enums.ReservationStatus;
 
-import com.example.eventpro.exception.IdempotencyConflictException;
-import com.example.eventpro.exception.ReservationExpiredException;
-import com.example.eventpro.exception.ResourceNotFoundException;
+import com.example.eventPro2.exception.IdempotencyConflictException;
+import com.example.eventPro2.exception.ReservationExpiredException;
+import com.example.eventPro2.exception.ResourceNotFoundException;
 
-import com.example.eventpro.mapper.PaymentMapper;
+import com.example.eventPro2.mapper.PaymentMapper;
 
-import com.example.eventpro.repository.PaymentRepository;
-import com.example.eventpro.repository.ReservationRepository;
+import com.example.eventPro2.repository.PaymentRepository;
+import com.example.eventPro2.repository.ReservationRepository;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;

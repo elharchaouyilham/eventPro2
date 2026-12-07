@@ -1,9 +1,9 @@
-package com.example.eventpro.mapper;
+package com.example.eventPro2.mapper;
 
-import com.example.eventpro.dto.EventCreateRequestDto;
-import com.example.eventpro.dto.EventResponseDto;
-import com.example.eventpro.dto.EventUpdateRequestDto;
-import com.example.eventpro.entity.Event;
+import com.example.eventPro2.dto.EventCreateRequestDto;
+import com.example.eventPro2.dto.EventResponseDto;
+import com.example.eventPro2.dto.EventUpdateRequestDto;
+import com.example.eventPro2.entity.Event;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

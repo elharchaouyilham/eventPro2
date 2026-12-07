@@ -1,12 +1,12 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.TicketCategoryCreateRequestDto;
-import com.example.eventpro.dto.TicketCategoryRequestDto;
-import com.example.eventpro.dto.TicketCategoryResponseDto;
-import com.example.eventpro.entity.TicketCategoriesPerEvent;
-import com.example.eventpro.entity.TicketCategory;
-import com.example.eventpro.mapper.TicketCategoryMapper;
-import com.example.eventpro.service.TicketCategoryService;
+import com.example.eventPro2.dto.TicketCategoryCreateRequestDto;
+import com.example.eventPro2.dto.TicketCategoryRequestDto;
+import com.example.eventPro2.dto.TicketCategoryResponseDto;
+import com.example.eventPro2.entity.TicketCategoriesPerEvent;
+import com.example.eventPro2.entity.TicketCategory;
+import com.example.eventPro2.mapper.TicketCategoryMapper;
+import com.example.eventPro2.service.TicketCategoryService;
 
 import jakarta.validation.Valid;
 

@@ -1,7 +1,7 @@
 
-package com.example.eventpro.entity;
+package com.example.eventPro2.entity;
 
-import com.example.eventpro.enums.DiscountType;
+import com.example.eventPro2.enums.DiscountType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

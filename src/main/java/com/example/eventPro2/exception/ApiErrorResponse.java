@@ -1,4 +1,4 @@
-package com.example.eventpro.exception;
+package com.example.eventPro2.exception;
 
 import lombok.Builder;
 import lombok.Getter;

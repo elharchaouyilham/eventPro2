@@ -1,8 +1,8 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.OrganizerRequestDto;
-import com.example.eventpro.dto.OrganizerResponseDto;
-import com.example.eventpro.service.OrganizerService;
+import com.example.eventPro2.dto.OrganizerRequestDto;
+import com.example.eventPro2.dto.OrganizerResponseDto;
+import com.example.eventPro2.service.OrganizerService;
 
 import jakarta.validation.Valid;
 

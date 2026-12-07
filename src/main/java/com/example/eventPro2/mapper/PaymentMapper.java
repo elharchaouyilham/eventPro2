@@ -1,8 +1,8 @@
-package com.example.eventpro.mapper;
+package com.example.eventPro2.mapper;
 
-import com.example.eventpro.dto.PaymentRequestDto;
-import com.example.eventpro.dto.PaymentResponseDto;
-import com.example.eventpro.entity.Payment;
+import com.example.eventPro2.dto.PaymentRequestDto;
+import com.example.eventPro2.dto.PaymentResponseDto;
+import com.example.eventPro2.entity.Payment;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

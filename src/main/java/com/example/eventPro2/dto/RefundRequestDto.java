@@ -1,4 +1,4 @@
-package com.example.eventpro.dto;
+package com.example.eventPro2.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;

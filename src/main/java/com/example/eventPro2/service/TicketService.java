@@ -1,21 +1,21 @@
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.dto.TicketResponseDto;
+import com.example.eventPro2.dto.TicketResponseDto;
 
-import com.example.eventpro.entity.Reservation;
-import com.example.eventpro.entity.ReservationLine;
-import com.example.eventpro.entity.Ticket;
+import com.example.eventPro2.entity.Reservation;
+import com.example.eventPro2.entity.ReservationLine;
+import com.example.eventPro2.entity.Ticket;
 
-import com.example.eventpro.enums.ReservationStatus;
-import com.example.eventpro.enums.TicketStatus;
+import com.example.eventPro2.enums.ReservationStatus;
+import com.example.eventPro2.enums.TicketStatus;
 
-import com.example.eventpro.exception.ResourceNotFoundException;
-import com.example.eventpro.exception.TicketAlreadyUsedException;
+import com.example.eventPro2.exception.ResourceNotFoundException;
+import com.example.eventPro2.exception.TicketAlreadyUsedException;
 
-import com.example.eventpro.mapper.TicketMapper;
+import com.example.eventPro2.mapper.TicketMapper;
 
-import com.example.eventpro.repository.ReservationRepository;
-import com.example.eventpro.repository.TicketRepository;
+import com.example.eventPro2.repository.ReservationRepository;
+import com.example.eventPro2.repository.TicketRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

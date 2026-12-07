@@ -1,8 +1,8 @@
-package com.example.eventpro.mapper;
+package com.example.eventPro2.mapper;
 
-import com.example.eventpro.dto.PromotionRequestDto;
-import com.example.eventpro.dto.PromotionResponseDto;
-import com.example.eventpro.entity.Promotion;
+import com.example.eventPro2.dto.PromotionRequestDto;
+import com.example.eventPro2.dto.PromotionResponseDto;
+import com.example.eventPro2.entity.Promotion;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

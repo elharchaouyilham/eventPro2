@@ -1,10 +1,10 @@
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.dto.ClientRequestDto;
-import com.example.eventpro.dto.ClientResponseDto;
-import com.example.eventpro.entity.Client;
-import com.example.eventpro.exception.ResourceNotFoundException;
-import com.example.eventpro.repository.ClientRepository;
+import com.example.eventPro2.dto.ClientRequestDto;
+import com.example.eventPro2.dto.ClientResponseDto;
+import com.example.eventPro2.entity.Client;
+import com.example.eventPro2.exception.ResourceNotFoundException;
+import com.example.eventPro2.repository.ClientRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

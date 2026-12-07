@@ -1,8 +1,8 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.ReservationRequestDto;
-import com.example.eventpro.dto.ReservationResponseDto;
-import com.example.eventpro.service.ReservationService;
+import com.example.eventPro2.dto.ReservationRequestDto;
+import com.example.eventPro2.dto.ReservationResponseDto;
+import com.example.eventPro2.service.ReservationService;
 
 import jakarta.validation.Valid;
 

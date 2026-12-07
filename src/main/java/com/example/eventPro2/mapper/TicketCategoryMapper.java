@@ -1,7 +1,7 @@
-package com.example.eventpro.mapper;
+package com.example.eventPro2.mapper;
 
-import com.example.eventpro.dto.TicketCategoryResponseDto;
-import com.example.eventpro.entity.TicketCategoriesPerEvent;
+import com.example.eventPro2.dto.TicketCategoryResponseDto;
+import com.example.eventPro2.entity.TicketCategoriesPerEvent;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

@@ -1,4 +1,4 @@
-package com.example.eventpro.entity;
+package com.example.eventPro2.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

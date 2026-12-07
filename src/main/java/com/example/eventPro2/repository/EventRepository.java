@@ -1,7 +1,7 @@
-package com.example.eventpro.repository;
+package com.example.eventPro2.repository;
 
-import com.example.eventpro.entity.Event;
-import com.example.eventpro.enums.EventStatus;
+import com.example.eventPro2.entity.Event;
+import com.example.eventPro2.enums.EventStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

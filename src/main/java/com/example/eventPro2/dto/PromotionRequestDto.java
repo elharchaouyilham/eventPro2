@@ -1,6 +1,6 @@
-package com.example.eventpro.dto;
+package com.example.eventPro2.dto;
 
-import com.example.eventpro.enums.DiscountType;
+import com.example.eventPro2.enums.DiscountType;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

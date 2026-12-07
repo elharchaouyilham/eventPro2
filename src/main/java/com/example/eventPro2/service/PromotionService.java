@@ -1,12 +1,12 @@
 
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.entity.Organizer;
-import com.example.eventpro.entity.Promotion;
-import com.example.eventpro.enums.DiscountType;
-import com.example.eventpro.exception.ResourceNotFoundException;
-import com.example.eventpro.repository.OrganizerRepository;
-import com.example.eventpro.repository.PromotionRepository;
+import com.example.eventPro2.entity.Organizer;
+import com.example.eventPro2.entity.Promotion;
+import com.example.eventPro2.enums.DiscountType;
+import com.example.eventPro2.exception.ResourceNotFoundException;
+import com.example.eventPro2.repository.OrganizerRepository;
+import com.example.eventPro2.repository.PromotionRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -1,6 +1,6 @@
-package com.example.eventpro.scheduler;
+package com.example.eventPro2.scheduler;
 
-import com.example.eventpro.service.ReservationService;
+import com.example.eventPro2.service.ReservationService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

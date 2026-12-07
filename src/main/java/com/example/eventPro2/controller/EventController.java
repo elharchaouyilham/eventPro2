@@ -1,11 +1,11 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.EventCreateRequestDto;
-import com.example.eventpro.dto.EventResponseDto;
-import com.example.eventpro.dto.EventUpdateRequestDto;
-import com.example.eventpro.entity.Event;
-import com.example.eventpro.mapper.EventMapper;
-import com.example.eventpro.service.EventService;
+import com.example.eventPro2.dto.EventCreateRequestDto;
+import com.example.eventPro2.dto.EventResponseDto;
+import com.example.eventPro2.dto.EventUpdateRequestDto;
+import com.example.eventPro2.entity.Event;
+import com.example.eventPro2.mapper.EventMapper;
+import com.example.eventPro2.service.EventService;
 
 import jakarta.validation.Valid;
 

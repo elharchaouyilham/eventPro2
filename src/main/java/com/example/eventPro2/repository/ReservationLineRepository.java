@@ -1,7 +1,7 @@
-package com.example.eventpro.repository;
+package com.example.eventPro2.repository;
 
-import com.example.eventpro.entity.ReservationLine;
-import com.example.eventpro.enums.ReservationStatus;
+import com.example.eventPro2.entity.ReservationLine;
+import com.example.eventPro2.enums.ReservationStatus;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

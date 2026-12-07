@@ -1,8 +1,8 @@
-package com.example.eventpro.controller;
+package com.example.eventPro2.controller;
 
-import com.example.eventpro.dto.RefundRequestDto;
-import com.example.eventpro.dto.RefundResponseDto;
-import com.example.eventpro.service.RefundService;
+import com.example.eventPro2.dto.RefundRequestDto;
+import com.example.eventPro2.dto.RefundResponseDto;
+import com.example.eventPro2.service.RefundService;
 
 import jakarta.validation.Valid;
 

@@ -1,6 +1,6 @@
-package com.example.eventpro.entity;
+package com.example.eventPro2.entity;
 
-import com.example.eventpro.enums.RefundStatus;
+import com.example.eventPro2.enums.RefundStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

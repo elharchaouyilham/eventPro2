@@ -1,6 +1,6 @@
-package com.example.eventpro.repository;
+package com.example.eventPro2.repository;
 
-import com.example.eventpro.entity.Promotion;
+import com.example.eventPro2.entity.Promotion;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

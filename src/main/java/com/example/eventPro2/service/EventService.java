@@ -1,10 +1,10 @@
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.entity.Event;
-import com.example.eventpro.entity.Organizer;
-import com.example.eventpro.enums.EventStatus;
-import com.example.eventpro.repository.EventRepository;
-import com.example.eventpro.repository.OrganizerRepository;
+import com.example.eventPro2.entity.Event;
+import com.example.eventPro2.entity.Organizer;
+import com.example.eventPro2.enums.EventStatus;
+import com.example.eventPro2.repository.EventRepository;
+import com.example.eventPro2.repository.OrganizerRepository;
 
 import jakarta.persistence.EntityNotFoundException;
 

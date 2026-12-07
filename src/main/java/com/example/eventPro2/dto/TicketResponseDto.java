@@ -1,6 +1,6 @@
-package com.example.eventpro.dto;
+package com.example.eventPro2.dto;
 
-import com.example.eventpro.enums.TicketStatus;
+import com.example.eventPro2.enums.TicketStatus;
 import lombok.Builder;
 import lombok.Getter;
 

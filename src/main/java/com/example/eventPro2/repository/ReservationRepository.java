@@ -1,8 +1,8 @@
-package com.example.eventpro.repository;
+package com.example.eventPro2.repository;
 
-import com.example.eventpro.entity.Client;
-import com.example.eventpro.entity.Reservation;
-import com.example.eventpro.enums.ReservationStatus;
+import com.example.eventPro2.entity.Client;
+import com.example.eventPro2.entity.Reservation;
+import com.example.eventPro2.enums.ReservationStatus;
 
 import jakarta.persistence.LockModeType;
 

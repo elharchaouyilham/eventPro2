@@ -1,13 +1,13 @@
-package com.example.eventpro.service;
+package com.example.eventPro2.service;
 
-import com.example.eventpro.entity.Event;
-import com.example.eventpro.entity.TicketCategory;
-import com.example.eventpro.entity.TicketCategoriesPerEvent;
-import com.example.eventpro.enums.EventStatus;
+import com.example.eventPro2.entity.Event;
+import com.example.eventPro2.entity.TicketCategory;
+import com.example.eventPro2.entity.TicketCategoriesPerEvent;
+import com.example.eventPro2.enums.EventStatus;
 
-import com.example.eventpro.repository.EventRepository;
-import com.example.eventpro.repository.TicketCategoryRepository;
-import com.example.eventpro.repository.TicketCategoriesPerEventRepository;
+import com.example.eventPro2.repository.EventRepository;
+import com.example.eventPro2.repository.TicketCategoryRepository;
+import com.example.eventPro2.repository.TicketCategoriesPerEventRepository;
 
 import jakarta.persistence.EntityNotFoundException;
 

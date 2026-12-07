@@ -1,6 +1,6 @@
-package com.example.eventpro.repository;
+package com.example.eventPro2.repository;
 
-import com.example.eventpro.entity.Organizer;
+import com.example.eventPro2.entity.Organizer;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrganizerRepository
