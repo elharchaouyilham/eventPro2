@@ -16,13 +16,20 @@ import com.example.eventPro2.dto.PaymentResponseDto;
 import com.example.eventPro2.dto.ReservationRequestDto;
 import com.example.eventPro2.dto.ReservationResponseDto;
 import com.example.eventPro2.dto.TicketResponseDto;
+import com.example.eventPro2.entity.Client;
 import com.example.eventPro2.entity.Event;
+import com.example.eventPro2.entity.User;
+import com.example.eventPro2.enums.UserRole;
 import com.example.eventPro2.mapper.EventMapper;
 import com.example.eventPro2.repository.ClientRepository;
 import com.example.eventPro2.repository.EventRepository;
 import com.example.eventPro2.repository.PaymentRepository;
 import com.example.eventPro2.repository.ReservationRepository;
 import com.example.eventPro2.repository.TicketRepository;
+import com.example.eventPro2.security.CustomUserDetailsService;
+import com.example.eventPro2.security.JwtService;
+import com.example.eventPro2.security.UserPrincipal;
+import com.example.eventPro2.service.AuthService;
 import com.example.eventPro2.service.EventService;
 import com.example.eventPro2.service.PaymentService;
 import com.example.eventPro2.service.ReservationService;
@@ -32,6 +39,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -40,7 +48,7 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -76,6 +84,9 @@ class SecurityConfigTest {
     private TicketService ticketService;
 
     @MockBean
+    private AuthService authService;
+
+    @MockBean
     private EventRepository eventRepository;
 
     @MockBean
@@ -90,6 +101,12 @@ class SecurityConfigTest {
     @MockBean
     private ClientRepository clientRepository;
 
+    @MockBean
+    private JwtService jwtService;
+
+    @MockBean
+    private CustomUserDetailsService customUserDetailsService;
+
     @Test
     void t01_consulterEvenementsAnonymement() throws Exception {
         when(eventService.getAllEvents()).thenReturn(List.of());
@@ -100,26 +117,36 @@ class SecurityConfigTest {
     }
 
     @Test
-    void t02_authMeSansIdentifiants() throws Exception {
+    void t02_authMeSansToken() throws Exception {
         mockMvc.perform(get("/api/v1/auth/me"))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
-    void t03_mauvaisMotDePasse() throws Exception {
-        mockMvc.perform(get("/api/v1/auth/me").with(httpBasic("client", "wrong")))
+    void t03_authMeAvecJwtInvalide() throws Exception {
+        when(jwtService.isTokenValid("bad-token")).thenReturn(false);
+
+        mockMvc.perform(get("/api/v1/auth/me")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer bad-token"))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
-    void t04_utilisateurInconnu() throws Exception {
-        mockMvc.perform(get("/api/v1/auth/me").with(httpBasic("intrus", "password")))
-                .andExpect(status().isUnauthorized());
+    void t04_authMeAvecJwtValide() throws Exception {
+        when(jwtService.isTokenValid("good-token")).thenReturn(true);
+        when(jwtService.isAccessToken("good-token")).thenReturn(true);
+        when(jwtService.extractEmail("good-token")).thenReturn("client@example.com");
+        when(customUserDetailsService.loadUserByUsername("client@example.com"))
+                .thenReturn(new UserPrincipal(principalUser()));
+
+        mockMvc.perform(get("/api/v1/auth/me")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer good-token"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void t05_authMeAvecClient() throws Exception {
-        mockMvc.perform(get("/api/v1/auth/me").with(httpBasic("client", "Client@123")))
+        mockMvc.perform(get("/api/v1/auth/me").with(user("client").roles("CLIENT")))
                 .andExpect(status().isOk());
     }
 
@@ -152,7 +179,7 @@ class SecurityConfigTest {
                 """;
 
         mockMvc.perform(post("/api/events")
-                        .with(httpBasic("organisateur", "Orga@123"))
+                        .with(user("organisateur").roles("ORGANISATEUR"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isCreated());
@@ -183,7 +210,7 @@ class SecurityConfigTest {
                 """;
 
         mockMvc.perform(post("/api/events")
-                        .with(httpBasic("client", "Client@123"))
+                        .with(user("client").roles("CLIENT"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isForbidden());
@@ -207,7 +234,7 @@ class SecurityConfigTest {
                 """;
 
         mockMvc.perform(post("/api/reservations")
-                        .with(httpBasic("client", "Client@123"))
+                        .with(user("client").roles("CLIENT"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isCreated());
@@ -229,7 +256,7 @@ class SecurityConfigTest {
                 """;
 
         mockMvc.perform(post("/api/reservations")
-                        .with(httpBasic("organisateur", "Orga@123"))
+                        .with(user("organisateur").roles("ORGANISATEUR"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isForbidden());
@@ -240,14 +267,14 @@ class SecurityConfigTest {
         when(ticketService.scanTicket("ABC")).thenReturn(null);
 
         mockMvc.perform(patch("/api/tickets/code/ABC/scan")
-                        .with(httpBasic("agent", "Agent@123")))
+                        .with(user("agent").roles("AGENT_CONTROLE")))
                 .andExpect(status().isOk());
     }
 
     @Test
     void t11_checkInAvecClient() throws Exception {
         mockMvc.perform(patch("/api/tickets/code/ABC/scan")
-                        .with(httpBasic("client", "Client@123")))
+                        .with(user("client").roles("CLIENT")))
                 .andExpect(status().isForbidden());
     }
 
@@ -260,14 +287,23 @@ class SecurityConfigTest {
         when(clientRepository.count()).thenReturn(0L);
 
         mockMvc.perform(get("/api/v1/admin/dashboard")
-                        .with(httpBasic("admin", "Admin@123")))
+                        .with(user("admin").roles("ADMIN")))
                 .andExpect(status().isOk());
     }
 
     @Test
     void t13_dashboardAvecOrganisateur() throws Exception {
         mockMvc.perform(get("/api/v1/admin/dashboard")
-                        .with(httpBasic("organisateur", "Orga@123")))
+                        .with(user("organisateur").roles("ORGANISATEUR")))
                 .andExpect(status().isForbidden());
+    }
+
+    private static User principalUser() {
+        User user = new Client();
+        user.setEmail("client@example.com");
+        user.setName("Client");
+        user.setPassword("encoded");
+        user.setRole(UserRole.CLIENT);
+        return user;
     }
 }
